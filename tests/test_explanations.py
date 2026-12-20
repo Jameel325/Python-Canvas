@@ -87,6 +87,23 @@ CASES = {
 }  # fmt: skip
 
 
+def ignores_letter_case(folder: Path) -> bool:
+    """True on file systems such as Windows', where Data.txt and data.txt are the same file."""
+    folder.mkdir(parents=True, exist_ok=True)
+    probe = folder / "Case-Probe.txt"
+    probe.write_text("", encoding="utf-8")
+    try:
+        return (folder / "case-probe.txt").exists()
+    finally:
+        probe.unlink()
+
+
+def skip_if_case_cannot_matter(case: str, folder: Path) -> None:
+    """A wrong-case file name is only a mistake where file names care about case."""
+    if case == "file name case" and ignores_letter_case(folder):
+        pytest.skip("this file system ignores letter case, so this mistake can't happen here")
+
+
 def run_broken(runtime, folder: Path, code: str, extra: dict[str, str]):
     folder.mkdir(parents=True, exist_ok=True)
     script = folder / "main.py"
@@ -118,6 +135,7 @@ def run_broken(runtime, folder: Path, code: str, extra: dict[str, str]):
 
 @pytest.mark.parametrize("case", list(CASES))
 def test_starter_list(case, runtime, tmp_path):
+    skip_if_case_cannot_matter(case, tmp_path)
     code, title_words, expected_fix, extra = CASES[case]
     folder = tmp_path / "project"
     script, stderr, report = run_broken(runtime, folder, code, extra)
@@ -137,6 +155,7 @@ def test_starter_list(case, runtime, tmp_path):
 def test_traceback_text_alone_is_enough(case, runtime, tmp_path):
     """Without the launcher's report, the printed traceback still gives the
     same explanation and location."""
+    skip_if_case_cannot_matter(case, tmp_path)
     code, title_words, _fix, extra = CASES[case]
     folder = tmp_path / "project"
     script, stderr, report = run_broken(runtime, folder, code, extra)
