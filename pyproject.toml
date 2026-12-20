@@ -1,0 +1,72 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "python-canvas"
+dynamic = ["version"]
+description = "A simple, beautiful place to write and run Python, made for beginners."
+readme = "README.md"
+license = "GPL-3.0-only"
+license-files = ["LICENSE"]
+authors = [{ name = "Jameel Al-Badrani" }]
+requires-python = ">=3.11"
+dependencies = [
+    "PySide6-Essentials>=6.8",
+    "psutil>=5.9",
+    "Send2Trash>=1.8",
+    "keyring>=24",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: X11 Applications :: Qt",
+    "Environment :: Win32 (MS Windows)",
+    "Intended Audience :: Education",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Topic :: Education",
+    "Topic :: Software Development :: Interpreters",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",
+    "pytest-qt>=4.4",
+]
+build = [
+    "pyinstaller>=6.10",
+]
+
+[project.gui-scripts]
+python-canvas = "python_canvas.app:main"
+
+[project.urls]
+Homepage = "https://github.com/Jameel325/python-canvas"
+Source = "https://github.com/Jameel325/python-canvas"
+Issues = "https://github.com/Jameel325/python-canvas/issues"
+
+[tool.setuptools.dynamic]
+version = { attr = "python_canvas.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+python_canvas = [
+    "resources/fonts/*",
+    "resources/icons/*",
+    "launcher/*.py",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+qt_api = "pyside6"
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B", "I"]
