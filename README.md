@@ -29,14 +29,18 @@ Python Canvas is a desktop app for writing and running Python, made for people w
 
 ## Download and try it
 
-Every change to Python Canvas is built automatically into ready-to-use downloads, with Python 3.15 included, so there is nothing else to install.
+Python 3.15 comes included, so there's nothing else to install.
 
-- **Released versions:** open the [Releases page](https://github.com/Jameel325/python-canvas/releases) and download `PythonCanvas-…-Windows-Setup.exe` (or the Linux `.tar.gz`).
-- **The very latest build:** open the [Actions tab](https://github.com/Jameel325/python-canvas/actions/workflows/build.yml), click the newest successful "Build" run and download `windows-installer` (or `linux-archive`) from the Artifacts list at the bottom (you need to be signed in to GitHub). It arrives as a `.zip` with the download inside.
+- **Windows (64-bit):** [Download Python Canvas for Windows](https://github.com/Jameel325/Python-Canvas/releases/latest/download/PythonCanvas-Windows-Setup.exe)
+- **Linux (64-bit):** [Download Python Canvas for Linux](https://github.com/Jameel325/Python-Canvas/releases/latest/download/PythonCanvas-Linux-x86_64.tar.gz)
 
-The installer sets Python Canvas up for your Windows account, without needing administrator rights. Because the app isn't signed yet, Windows SmartScreen may show "Windows protected your PC" the first time. Click **More info**, then **Run anyway**. Uninstalling (Settings > Apps) removes the app but keeps your projects.
+These links always give you the newest version. Release notes and earlier versions are on the [Releases page](https://github.com/Jameel325/Python-Canvas/releases).
 
-On Linux, unpack the archive and run `python-canvas/python-canvas`.
+The Windows installer sets Python Canvas up for your account, without needing administrator rights. Because the app isn't signed yet, Windows SmartScreen may show "Windows protected your PC" the first time. Click **More info**, then **Run anyway**. Uninstalling (Settings > Apps) removes the app but keeps your projects.
+
+On Linux, unpack the archive with `tar -xzf PythonCanvas-Linux-x86_64.tar.gz` and run `./python-canvas/python-canvas`. It's built on Ubuntu 22.04, so it should run on Ubuntu 22.04 or newer and similar distributions.
+
+Want the very latest changes before they're released? Open the [Actions tab](https://github.com/Jameel325/Python-Canvas/actions/workflows/build.yml), click the newest successful "Build" run and download `windows-installer` or `linux-archive` from the Artifacts list at the bottom. You need to be signed in to GitHub, and each one arrives as a `.zip` with the download inside.
 
 Python Canvas can tell you when a new version is out: open **Settings** and click **Check for updates**. It never checks by itself.
 
@@ -53,7 +57,7 @@ Python Canvas is in early development. Windows comes first, then Linux. "Built" 
 | 5. AI hints | Optional, with your own API key or a local model | Built |
 | 6. Ship it | Windows installer, Linux download, update check | Built |
 
-Next: trying everything by hand on Windows, then the first release.
+Version 0.2.0 is the first release. Next: trying everything by hand on Windows and Linux.
 
 The full plan, with every decision and how each step gets checked, is in [docs/PROJECT.md](docs/PROJECT.md).
 
@@ -92,7 +96,7 @@ To make pictures of the app, run `python tools/render_screenshots.py --out build
 
 ### Building the downloads
 
-Every push to `main` builds the Windows installer and the Linux archive with GitHub Actions (see `.github/workflows/build.yml`), and pushing a tag such as `v0.2.0` also publishes them as a GitHub Release. To build the app yourself:
+Every push to `main` builds the Windows installer and the Linux archive with GitHub Actions (see `.github/workflows/build.yml`), and publishing a release on GitHub (such as `v0.2.0`) attaches both to it automatically, under names that stay the same from version to version. To build the app yourself:
 
 ```bash
 pip install -e ".[build]"
